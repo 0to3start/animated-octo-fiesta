@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>MAIS Hospital — Jhang, Pakistan</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --navy: #0b3d5c;
+    --navy-dark: #07293e;
+    --teal: #0e8c6a;
+    --teal-light: #a8e6cf;
+    --cream: #f8f5f0;
+    --red: #c0392b;
+    --text: #1a1a2e;
+    --muted: #6b7280;
+    --border: rgba(0,0,0,0.08);
+    --white: #ffffff;
+  }
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; color: var(--text); background: var(--white); overflow-x: hidden; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2.5rem; height: 68px;
+    background: rgba(7, 41, 62, 0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    transition: background 0.3s;
+  }
+  .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .nav-cross {
+    width: 36px; height: 36px; background: var(--teal); border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; color: #fff; font-weight: 300; flex-shrink: 0;
+  }
+  .nav-name { font-family: 'Playfair Display', serif; color: #fff; font-size: 1.1rem; font-weight: 600; letter-spacing: 0.3px; }
+  .nav-location { font-size: 11px; color: rgba(255,255,255,0.55); letter-spacing: 1.2px; text-transform: uppercase; }
+  .nav-links { display: flex; align-items: center; gap: 2rem; }
+  .nav-links a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 14px; font-weight: 400; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--teal-light); }
+  .nav-cta {
+    background: var(--red); color: #fff !important; padding: 8px 20px;
+    border-radius: 6px; font-weight: 500 !important; font-size: 13px !important;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: #a93226 !important; color: #fff !important; }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 22px; height: 2px; background: #fff; border-radius: 2px; transition: all 0.3s; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 55%, #0f5e4a 100%);
+    display: flex; align-items: center;
+    padding: 100px 2.5rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg-circle {
+    position: absolute; border-radius: 50%; opacity: 0.05;
+    background: #fff;
+  }
+  .hero-bg-circle.c1 { width: 500px; height: 500px; top: -150px; right: -100px; }
+  .hero-bg-circle.c2 { width: 300px; height: 300px; bottom: 0; left: 5%; }
+  .hero-bg-circle.c3 { width: 160px; height: 160px; top: 30%; right: 20%; opacity: 0.03; }
+  .hero-grid-lines {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-inner { max-width: 1100px; margin: 0 auto; width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; position: relative; }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+    padding: 6px 16px; border-radius: 30px; margin-bottom: 1.5rem;
+    font-size: 12px; color: rgba(255,255,255,0.8); letter-spacing: 1px; text-transform: uppercase;
+    opacity: 0; animation: fadeUp 0.7s 0.2s forwards;
+  }
+  .hero-tag-dot { width: 6px; height: 6px; background: var(--teal-light); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.4;} }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    color: #fff; font-weight: 700; line-height: 1.15; margin-bottom: 1.25rem;
+    opacity: 0; animation: fadeUp 0.7s 0.35s forwards;
+  }
+  .hero h1 em { font-style: italic; color: var(--teal-light); }
+  .hero-desc {
+    font-size: 16px; color: rgba(255,255,255,0.75); line-height: 1.75; font-weight: 300;
+    max-width: 440px; margin-bottom: 2rem;
+    opacity: 0; animation: fadeUp 0.7s 0.5s forwards;
+  }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; opacity: 0; animation: fadeUp 0.7s 0.65s forwards; }
+  .btn-primary {
+    background: var(--teal); color: #fff; padding: 14px 28px; border-radius: 8px;
+    font-size: 14px; font-weight: 500; text-decoration: none; border: none; cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { background: #0a7a5c; transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent; color: #fff; padding: 14px 28px; border-radius: 8px;
+    font-size: 14px; font-weight: 400; text-decoration: none; border: 1px solid rgba(255,255,255,0.3); cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-outline:hover { border-color: rgba(255,255,255,0.6); background: rgba(255,255,255,0.06); }
+  .hero-stats {
+    display: flex; gap: 2rem; margin-top: 2.5rem;
+    opacity: 0; animation: fadeUp 0.7s 0.8s forwards;
+  }
+  .hero-stat-num { font-family: 'Playfair Display', serif; font-size: 2rem; color: #fff; font-weight: 600; line-height: 1; }
+  .hero-stat-label { font-size: 12px; color: rgba(255,255,255,0.55); margin-top: 4px; }
+  .hero-stat-divider { width: 1px; background: rgba(255,255,255,0.15); }
+
+  /* Hero right — ward cards */
+  .hero-cards { position: relative; opacity: 0; animation: fadeIn 0.9s 0.6s forwards; }
+  .ward-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .ward-chip {
+    background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px; padding: 1rem; display: flex; flex-direction: column; gap: 6px;
+    transition: background 0.2s, transform 0.2s;
+    cursor: default;
+  }
+  .ward-chip:hover { background: rgba(255,255,255,0.12); transform: translateY(-2px); }
+  .ward-chip-icon { font-size: 22px; line-height: 1; }
+  .ward-chip-name { font-size: 13px; font-weight: 500; color: #fff; }
+  .ward-chip-desc { font-size: 11px; color: rgba(255,255,255,0.5); }
+  .ward-chip.featured { grid-column: span 2; flex-direction: row; align-items: center; gap: 12px; background: rgba(14,140,106,0.2); border-color: rgba(168,230,207,0.3); }
+  .ward-chip.featured .ward-chip-name { font-size: 14px; color: var(--teal-light); }
+
+  @keyframes fadeUp { from { opacity:0; transform: translateY(24px); } to { opacity:1; transform: translateY(0); } }
+  @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+
+  /* ── EMERGENCY STRIP ── */
+  .emergency-strip {
+    background: var(--red); color: #fff;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+    padding: 1rem 2.5rem; gap: 1rem;
+  }
+  .emg-left { display: flex; align-items: center; gap: 10px; }
+  .emg-pulse { width: 10px; height: 10px; background: #fff; border-radius: 50%; animation: pulse 1.2s infinite; }
+  .emg-label { font-size: 14px; font-weight: 500; }
+  .emg-num { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 600; letter-spacing: 1px; }
+
+  /* ── SECTIONS WRAPPER ── */
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 2.5rem; }
+  section { padding: 5rem 0; }
+
+  /* ── WARDS SECTION ── */
+  .section-eyebrow { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--teal); font-weight: 500; margin-bottom: 0.75rem; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 600; margin-bottom: 0.5rem; color: var(--navy-dark); }
+  .section-sub { font-size: 15px; color: var(--muted); max-width: 520px; line-height: 1.7; margin-bottom: 2.5rem; }
+  .wards-full-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+  .ward-full-card {
+    border: 1px solid var(--border); border-radius: 14px;
+    padding: 1.5rem; background: var(--white);
+    transition: box-shadow 0.25s, transform 0.2s, border-color 0.2s;
+    cursor: default; position: relative; overflow: hidden;
+  }
+  .ward-full-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--teal); transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .ward-full-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.08); transform: translateY(-3px); border-color: rgba(0,0,0,0.14); }
+  .ward-full-card:hover::before { transform: scaleX(1); }
+  .ward-card-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 1rem; }
+  .ward-big-icon { font-size: 2rem; line-height: 1; }
+  .ward-badge { font-size: 11px; background: #e6f7f2; color: var(--teal); padding: 3px 10px; border-radius: 20px; font-weight: 500; }
+  .ward-full-name { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 600; margin-bottom: 0.4rem; color: var(--navy-dark); }
+  .ward-full-desc { font-size: 13px; color: var(--muted); line-height: 1.65; }
+
+  /* ── ABOUT SECTION ── */
+  .about-section { background: var(--cream); }
+  .about-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .about-visual {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--teal) 100%);
+    border-radius: 16px; padding: 2.5rem; color: #fff; position: relative; overflow: hidden;
+  }
+  .about-visual::after {
+    content: '✚'; position: absolute; right: -20px; bottom: -30px;
+    font-size: 9rem; opacity: 0.06; line-height: 1;
+  }
+  .about-visual h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 1.5rem; font-weight: 600; }
+  .feature-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .feature-list li { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+  .feature-list li::before { content: ''; width: 7px; height: 7px; background: var(--teal-light); border-radius: 50%; flex-shrink: 0; }
+  .about-text p { font-size: 15px; color: var(--muted); line-height: 1.8; margin-bottom: 1rem; }
+  .pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 1.5rem; }
+  .pillar { background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 1rem; }
+  .pillar-icon { font-size: 1.4rem; margin-bottom: 6px; }
+  .pillar-name { font-size: 13px; font-weight: 500; color: var(--navy-dark); }
+  .pillar-desc { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.5; }
+
+  /* ── CONTACT SECTION ── */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+  .contact-info { display: flex; flex-direction: column; gap: 1.25rem; }
+  .contact-row { display: flex; gap: 12px; align-items: flex-start; }
+  .contact-icon { width: 40px; height: 40px; background: #e6f7f2; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+  .contact-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 3px; }
+  .contact-value { font-size: 14px; font-weight: 500; color: var(--navy-dark); }
+  .contact-form { background: var(--cream); border-radius: 14px; padding: 2rem; }
+  .contact-form h4 { font-family: 'Playfair Display', serif; font-size: 1.2rem; margin-bottom: 1.25rem; color: var(--navy-dark); }
+  .form-group { margin-bottom: 1rem; }
+  .form-group label { font-size: 13px; font-weight: 500; color: var(--navy-dark); display: block; margin-bottom: 5px; }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 10px 14px; border: 1px solid var(--border);
+    border-radius: 8px; font-family: 'DM Sans', sans-serif; font-size: 14px;
+    background: var(--white); color: var(--text); outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--teal); }
+  .form-group textarea { resize: vertical; min-height: 90px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .btn-submit {
+    width: 100%; background: var(--teal); color: #fff; padding: 12px;
+    border: none; border-radius: 8px; font-size: 14px; font-weight: 500;
+    cursor: pointer; font-family: 'DM Sans', sans-serif;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-submit:hover { background: #0a7a5c; transform: translateY(-1px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy-dark); color: rgba(255,255,255,0.7);
+    padding: 3rem 0 1.5rem;
+  }
+  .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; margin-bottom: 2.5rem; }
+  .footer-brand .nav-name { display: block; margin-bottom: 0.75rem; }
+  .footer-brand p { font-size: 13px; line-height: 1.7; color: rgba(255,255,255,0.5); max-width: 280px; }
+  .footer-col h5 { font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; color: rgba(255,255,255,0.4); margin-bottom: 1rem; font-weight: 500; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .footer-col ul li { font-size: 13px; color: rgba(255,255,255,0.6); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.07); padding-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+  .footer-bottom p { font-size: 12px; color: rgba(255,255,255,0.35); }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── MOBILE ── */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 68px; left: 0; right: 0; background: var(--navy-dark); padding: 1.5rem 2rem; gap: 1.25rem; border-top: 1px solid rgba(255,255,255,0.07); }
+    .hero-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .hero-cards { display: none; }
+    .hero-stats { gap: 1.5rem; }
+    .about-inner { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+    .container { padding: 0 1.25rem; }
+    .hero { padding: 90px 1.25rem 3rem; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#" class="nav-logo">
+    <div class="nav-cross">✚</div>
+    <div>
+      <div class="nav-name">MAIS Hospital</div>
+      <div class="nav-location">Jhang, Pakistan</div>
+    </div>
+  </a>
+  <div class="nav-links" id="navLinks">
+    <a href="#wards">Wards</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <a href="#contact" class="nav-cta">Book Appointment</a>
+  </div>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg-circle c1"></div>
+  <div class="hero-bg-circle c2"></div>
+  <div class="hero-bg-circle c3"></div>
+  <div class="hero-grid-lines"></div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-tag"><div class="hero-tag-dot"></div>Jhang's Trusted Healthcare</div>
+      <h1>Healing with<br><em>Expertise</em> &<br>Compassion</h1>
+      <p class="hero-desc">MAIS Hospital provides comprehensive medical care across six specialized wards — from emergency response to dental, cardiac, and women's health services.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Book Appointment →</a>
+        <a href="#wards" class="btn-outline">Our Departments</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-num">6</div>
+          <div class="hero-stat-label">Specialized Wards</div>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div>
+          <div class="hero-stat-num">24/7</div>
+          <div class="hero-stat-label">Emergency Care</div>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div>
+          <div class="hero-stat-num">ICU</div>
+          <div class="hero-stat-label">Critical Unit</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-cards">
+      <div class="ward-grid">
+        <div class="ward-chip featured">
+          <div class="ward-chip-icon">🚨</div>
+          <div>
+            <div class="ward-chip-name">Emergency Ward</div>
+            <div class="ward-chip-desc">24/7 — Always ready</div>
+          </div>
+        </div>
+        <div class="ward-chip">
+          <div class="ward-chip-icon">🫀</div>
+          <div class="ward-chip-name">Cardiology</div>
+          <div class="ward-chip-desc">Heart & vascular</div>
+        </div>
+        <div class="ward-chip">
+          <div class="ward-chip-icon">🏥</div>
+          <div class="ward-chip-name">ICU</div>
+          <div class="ward-chip-desc">Intensive care</div>
+        </div>
+        <div class="ward-chip">
+          <div class="ward-chip-icon">👶</div>
+          <div class="ward-chip-name">Gynae Ward</div>
+          <div class="ward-chip-desc">Women's health</div>
+        </div>
+        <div class="ward-chip">
+          <div class="ward-chip-icon">🦷</div>
+          <div class="ward-chip-name">Dental Ward</div>
+          <div class="ward-chip-desc">Oral care</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EMERGENCY STRIP -->
+<div class="emergency-strip">
+  <div class="emg-left">
+    <div class="emg-pulse"></div>
+    <div class="emg-label">Emergency services available around the clock — walk in or call ahead</div>
+  </div>
+  <div class="emg-num">MAIS Hospital · Jhang</div>
+</div>
+
+<!-- WARDS SECTION -->
+<section id="wards">
+  <div class="container">
+    <div class="section-eyebrow reveal">Our Departments</div>
+    <h2 class="section-title reveal">Specialized Care<br>Under One Roof</h2>
+    <p class="section-sub reveal">Every ward at MAIS Hospital is purpose-built and staffed by dedicated professionals to provide focused, expert-level care.</p>
+    <div class="wards-full-grid">
+      <div class="ward-full-card reveal">
+        <div class="ward-card-top">
+          <div class="ward-big-icon">🚨</div>
+          <span class="ward-badge">24 / 7</span>
+        </div>
+        <div class="ward-full-name">Emergency Ward</div>
+        <div class="ward-full-desc">Rapid-response emergency care for trauma, accidents, and critical conditions. Our team is on standby day and night.</div>
+      </div>
+      <div class="ward-full-card reveal">
+        <div class="ward-card-top">
+          <div class="ward-big-icon">🫀</div>
+          <span class="ward-badge">Specialized</span>
+        </div>
+        <div class="ward-full-name">Cardiology Ward</div>
+        <div class="ward-full-desc">Comprehensive cardiac diagnostics and treatment — ECG monitoring, heart disease management, and critical cardiac intervention.</div>
+      </div>
+      <div class="ward-full-card reveal">
+        <div class="ward-card-top">
+          <div class="ward-big-icon">🏥</div>
+          <span class="ward-badge">Critical Care</span>
+        </div>
+        <div class="ward-full-name">ICU — Intensive Care Unit</div>
+        <div class="ward-full-desc">Advanced life-support systems and round-the-clock monitoring for patients requiring intensive medical supervision.</div>
+      </div>
+      <div class="ward-full-card reveal">
+        <div class="ward-card-top">
+          <div class="ward-big-icon">🏨</div>
+          <span class="ward-badge">General</span>
+        </div>
+        <div class="ward-full-name">General Ward</div>
+        <div class="ward-full-desc">Comfortable inpatient care for a wide range of medical conditions, with daily physician visits and nursing support.</div>
+      </div>
+      <div class="ward-full-card reveal">
+        <div class="ward-card-top">
+          <div class="ward-big-icon">👶</div>
+          <span class="ward-badge">Women's Health</span>
+        </div>
+        <div class="ward-full-name">Gynae Ward</div>
+        <div class="ward-full-desc">A private, dedicated space for obstetrics, gynecology, maternity care, and women's reproductive health services.</div>
+      </div>
+      <div class="ward-full-card reveal">
+        <div class="ward-card-top">
+          <div class="ward-big-icon">🦷</div>
+          <span class="ward-badge">Dental</span>
+        </div>
+        <div class="ward-full-name">Dental Ward</div>
+        <div class="ward-full-desc">Complete dental care — routine checkups, extractions, fillings, and oral surgery performed by experienced dental professionals.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section id="about" class="about-section">
+  <div class="container">
+    <div class="about-inner">
+      <div class="about-visual reveal">
+        <h3>Committed to the Health of Jhang</h3>
+        <ul class="feature-list">
+          <li>Separate wards for privacy and specialized focus</li>
+          <li>Modern diagnostic and treatment equipment</li>
+          <li>Experienced physicians and nursing staff</li>
+          <li>Intensive care with life-support infrastructure</li>
+          <li>Dedicated women's health environment</li>
+          <li>Emergency response within minutes</li>
+        </ul>
+      </div>
+      <div class="about-text reveal">
+        <div class="section-eyebrow">About MAIS Hospital</div>
+        <h2 class="section-title">Comprehensive Care in the Heart of Jhang</h2>
+        <p>MAIS Hospital is a full-service medical facility located in Jhang, Punjab, Pakistan. Our hospital was founded on a simple belief — that every patient deserves expert, compassionate, and accessible healthcare.</p>
+        <p>With six specialized wards operating under one roof, we serve patients across a wide spectrum of medical needs — from routine care to critical emergencies.</p>
+        <div class="pillars">
+          <div class="pillar">
+            <div class="pillar-icon">🩺</div>
+            <div class="pillar-name">Expert Doctors</div>
+            <div class="pillar-desc">Specialist physicians in every ward</div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">❤️</div>
+            <div class="pillar-name">Patient First</div>
+            <div class="pillar-desc">Care centered on your well-being</div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">🏗️</div>
+            <div class="pillar-name">Modern Facility</div>
+            <div class="pillar-desc">Up-to-date equipment & infrastructure</div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">🌙</div>
+            <div class="pillar-name">Always Open</div>
+            <div class="pillar-desc">Emergency care 24 hours a day</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section id="contact">
+  <div class="container">
+    <div class="section-eyebrow reveal">Get in Touch</div>
+    <h2 class="section-title reveal">Visit or Book an Appointment</h2>
+    <p class="section-sub reveal">Walk in any time for emergency care. For planned visits, you can book an appointment below.</p>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <div class="contact-row">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-label">Location</div>
+            <div class="contact-value">Jhang, Punjab, Pakistan</div>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon">🕐</div>
+          <div>
+            <div class="contact-label">Hours</div>
+            <div class="contact-value">Open 24 Hours — Emergency Always Available</div>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon">🏥</div>
+          <div>
+            <div class="contact-label">Departments</div>
+            <div class="contact-value">Emergency · Cardiology · ICU · General · Gynae · Dental</div>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon">🚨</div>
+          <div>
+            <div class="contact-label">Emergency</div>
+            <div class="contact-value">Walk-in anytime — No appointment needed</div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form reveal">
+        <h4>Book an Appointment</h4>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" placeholder="Your name" />
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" placeholder="+92 300 0000000" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Department</label>
+          <select>
+            <option value="">Select a ward</option>
+            <option>Emergency Ward</option>
+            <option>Cardiology Ward</option>
+            <option>ICU</option>
+            <option>General Ward</option>
+            <option>Gynae Ward</option>
+            <option>Dental Ward</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message / Symptoms</label>
+          <textarea placeholder="Briefly describe your concern..."></textarea>
+        </div>
+        <button class="btn-submit" onclick="handleSubmit()">Request Appointment →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="nav-name" style="font-family:'Playfair Display',serif;color:#fff;font-size:1.1rem;font-weight:600;">MAIS Hospital</span>
+        <p>Serving the people of Jhang with dedicated, compassionate, and expert medical care across six specialized wards.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Departments</h5>
+        <ul>
+          <li>Emergency Ward</li>
+          <li>Cardiology Ward</li>
+          <li>ICU</li>
+          <li>General Ward</li>
+          <li>Gynae Ward</li>
+          <li>Dental Ward</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Hospital</h5>
+        <ul>
+          <li>About Us</li>
+          <li>Our Doctors</li>
+          <li>Book Appointment</li>
+          <li>Emergency Care</li>
+          <li>Contact</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 MAIS Hospital, Jhang, Punjab, Pakistan. All rights reserved.</p>
+      <p>Open 24 Hours · Emergency Always Available</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll effect
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('mainNav');
+    nav.style.background = window.scrollY > 50
+      ? 'rgba(7, 41, 62, 0.98)'
+      : 'rgba(7, 41, 62, 0.96)';
+  });
+
+  // Mobile menu
+  function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+  document.querySelectorAll('#navLinks a').forEach(a => {
+    a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 60);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Form submit
+  function handleSubmit() {
+    const inputs = document.querySelectorAll('.contact-form input, .contact-form select, .contact-form textarea');
+    let filled = true;
+    inputs.forEach(i => { if (!i.value.trim()) filled = false; });
+    if (!filled) { alert('Please fill in all fields before submitting.'); return; }
+    const btn = document.querySelector('.btn-submit');
+    btn.textContent = '✓ Appointment Requested!';
+    btn.style.background = '#0e8c6a';
+    inputs.forEach(i => i.value = '');
+    setTimeout(() => {
+      btn.textContent = 'Request Appointment →';
+      btn.style.background = '';
+    }, 3000);
+  }
+</script>
+</body>
+</html>
